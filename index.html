@@ -934,7 +934,7 @@ tr.is-highlight > :last-child { box-shadow: 12px 0 var(--fill-tertiary); }
   </head>
   <body>
     <div class="page" id="top">
-      <header class="nav glass" data-auto><a class="nav-logo" href="#top" aria-label="Sweet Supplies, back to top" onclick="window.scrollTo({top:0,behavior:'smooth'});history.replaceState(null,'',location.pathname);return false;"><img src="img/logo-96.png" alt="Sweet Supplies" width="32" height="32" /></a><nav class="seg" aria-label="Sections"><a href="#about" data-for="about">About</a><a href="#shop" data-for="shop">Shop</a><a href="#checkout" data-for="checkout">Cart</a><a href="#ordering" data-for="ordering">Ordering</a><a href="#shops" data-for="shops">Our shops</a><a href="#forum" data-for="forum">Forum</a></nav><button class="theme-btn" id="theme-btn" type="button" aria-label="Switch to dark theme"></button></header>
+      <header class="nav glass" data-auto><nav class="seg" aria-label="Sections"><a href="#about" data-for="about">About</a><a href="#shop" data-for="shop">Shop</a><a href="#checkout" data-for="checkout">Cart</a><a href="#ordering" data-for="ordering">Ordering</a><a href="#shops" data-for="shops">Our shops</a><a href="#forum" data-for="forum">Forum</a></nav><button class="theme-btn" id="theme-btn" type="button" aria-label="Switch to dark theme"></button></header>
       <main class="main">
         <section class="hero">
           <img class="hero__img x-hero__img" src="img/hero-bow-960.webp" srcset="img/hero-bow-640.webp 640w, img/hero-bow-960.webp 960w, img/hero-bow-1376.webp 1376w" sizes="(max-width: 600px) 320px, 100vw" width="1600" height="800" fetchpriority="high" decoding="async" alt="Close-up of a violin bow resting on a violin: the frog, the stick and a loose strand of bow hair in warm light" />
@@ -1456,5 +1456,20 @@ tr.is-highlight > :last-child { box-shadow: 12px 0 var(--fill-tertiary); }
 })();
 </script>
 
+<script>
+(function(){
+  function addLogo(){
+    var hd=document.querySelector("header.nav");
+    if(!hd||hd.querySelector(".nav-logo"))return;
+    var a=document.createElement("a");
+    a.className="nav-logo";a.href="#top";a.setAttribute("aria-label","Sweet Supplies, back to top");
+    a.innerHTML='<img src="img/logo-96.png" alt="Sweet Supplies" width="32" height="32">';
+    a.addEventListener("click",function(e){e.preventDefault();window.scrollTo({top:0,behavior:"smooth"});history.replaceState(null,"",location.pathname);});
+    hd.insertBefore(a,hd.firstChild);
+  }
+  function start(){addLogo();var hd=document.querySelector("header.nav");if(hd)new MutationObserver(addLogo).observe(hd,{childList:true});}
+  if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",function(){setTimeout(start,0)});else setTimeout(start,0);
+})();
+</script>
 </body>
 </html>
